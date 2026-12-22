@@ -708,25 +708,43 @@ html, body {
 }
 html, body {
   background:
-    radial-gradient(900px 520px at 50% -8%, rgba(193, 39, 45, 0.45), transparent 62%),
-    radial-gradient(700px 480px at 105% 70%, rgba(255, 201, 58, 0.18), transparent 62%),
-    radial-gradient(700px 520px at -10% 45%, rgba(46, 160, 90, 0.35), transparent 62%),
-    #0B2E1F;
+    radial-gradient(120% 34% at 50% 112%, rgba(255, 255, 255, 0.92) 42%, rgba(214, 238, 255, 0.55) 58%, transparent 72%),
+    radial-gradient(900px 520px at 50% -8%, rgba(193, 39, 45, 0.55), transparent 62%),
+    radial-gradient(700px 480px at 105% 70%, rgba(255, 201, 58, 0.22), transparent 62%),
+    radial-gradient(700px 520px at -10% 45%, rgba(46, 160, 90, 0.42), transparent 62%),
+    linear-gradient(180deg, #06231A 0%, #0B2E1F 45%, #0E3D28 100%);
+}
+body::before, body::after {
+  content: ""; position: fixed; inset: -120px 0 0 0; pointer-events: none;
 }
 body::before {
-  content: ""; position: fixed; inset: -60px 0 0 0; pointer-events: none; z-index: 60; opacity: .85;
+  z-index: 60; opacity: .95;
   background-image:
-    radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 130px 80px, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 70px 150px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 190px 40px, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 240px 120px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 300px 190px, #fff 50%, transparent 51%);
-  background-size: 340px 240px;
-  animation: neigeNoel 9s linear infinite;
+    radial-gradient(4px 4px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 130px 80px, #fff 50%, transparent 51%),
+    radial-gradient(3.5px 3.5px at 70px 150px, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 190px 40px, #fff 50%, transparent 51%),
+    radial-gradient(4.5px 4.5px at 240px 120px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 300px 190px, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 40px 210px, #EAF6FF 50%, transparent 51%),
+    radial-gradient(3.5px 3.5px at 170px 230px, #fff 50%, transparent 51%);
+  background-size: 340px 260px;
+  animation: neigeNoel 7s linear infinite;
 }
-@keyframes neigeNoel { from { transform: translateY(-40px); } to { transform: translateY(200px); } }
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+body::after {
+  z-index: 59; opacity: .55;
+  background-image:
+    radial-gradient(7px 7px at 60px 60px, rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(6px 6px at 210px 160px, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(8px 8px at 330px 40px, rgba(234,246,255,.9) 50%, transparent 51%),
+    radial-gradient(6px 6px at 120px 300px, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(7px 7px at 280px 330px, rgba(255,255,255,.9) 50%, transparent 51%);
+  background-size: 420px 380px;
+  animation: neigeNoelLente 13s linear infinite;
+}
+@keyframes neigeNoel { from { transform: translate3d(0, -60px, 0); } to { transform: translate3d(36px, 200px, 0); } }
+@keyframes neigeNoelLente { from { transform: translate3d(0, -80px, 0); } to { transform: translate3d(-48px, 300px, 0); } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
 .hero::after { content: "🎄 ✨ 🎅 ✨ 🎄"; display: block; font-size: 22px; letter-spacing: .35em; text-align: center; }
 .hero::before { background: radial-gradient(closest-side, rgba(255, 90, 90, 0.4), transparent); }
 .logo { filter: drop-shadow(0 10px 22px rgba(193, 39, 45, 0.55)); }
@@ -735,6 +753,14 @@ body::before {
 .btn, .btn.play { background: linear-gradient(180deg, #E5484D, #C1272D 55%, #8F1D22); color: #FFF7E6; box-shadow: 0 6px 0 #5C1114, 0 0 22px rgba(229, 72, 77, 0.45); }
 .btn:active { box-shadow: 0 2px 0 #5C1114, 0 0 14px rgba(229, 72, 77, 0.35); }
 .btn.ghost, .btn.mpbtn { background: rgba(255, 201, 58, 0.10); }
+.tile[data-key="noel"] {
+  grid-column: 1 / -1; justify-content: center; min-height: 82px; font-size: 24px;
+  background: linear-gradient(135deg, #C1272D 0%, #8F1D22 45%, #14532D 100%) !important;
+  border: 3px solid #FFC93A; border-radius: 22px;
+  box-shadow: 0 6px 0 #5C1114, 0 0 26px rgba(255, 201, 58, 0.55);
+}
+.tile[data-key="noel"] .ico { font-size: 36px; }
+.tile[data-key="noel"] .lbl::after { content: " 🎅 50 questions"; font-size: 16px; color: #FFE9A0; }
 </style>
 </head>
 <body>
@@ -775,6 +801,12 @@ body::before {
             <use href="#word" fill="url(#gBlue)" stroke="url(#gBlue)" stroke-width="14" stroke-linejoin="round"/>
             <use href="#word" fill="url(#gGold)"/>
           </g>
+        </g>
+        <g transform="translate(150 70) rotate(-16)" aria-hidden="true">
+          <path d="M-36 8 Q-24 -34 18 -54 Q4 -30 32 4 Q-2 14 -36 8 Z" fill="#C1272D" stroke="#7A1218" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-24 -12 Q-6 -30 14 -42" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
+          <rect x="-42" y="0" width="82" height="18" rx="9" fill="#FFFFFF" stroke="#D9E6F2" stroke-width="2"/>
+          <circle cx="24" cy="-52" r="12" fill="#FFFFFF" stroke="#D9E6F2" stroke-width="2"/>
         </g>
         <g>
           <circle cx="574" cy="24" r="11" fill="#FFF3A0"/><rect x="568" y="34" width="12" height="7" rx="2" fill="#9FB0F0"/>
@@ -3646,7 +3678,7 @@ body::before {
     if (name === "home") Music.quiet(false);
     if (name !== "result" && name !== "tv" && name !== "pad") FX.clear();
     $("music").style.visibility = name === "pad" || name === "bday" ? "hidden" : "";
-    if (name === "home") Music.setTheme(config.theme);
+    if (name === "home") Music.setTheme("noel");
   }
 
   function updateHome() {
@@ -6267,8 +6299,28 @@ body::before {
         bassPat: [1, 0, 2, 0], bassVol: 0.17, bassDur: 0.9, compPat: [0, 1, 0, 1], comp: ["triangle", 0.03, 0.07], drumPat: [0, 0, 0.03, 0]
       }
     };
+    /* Noël : « Vive le vent » (Jingle Bells, domaine public), cloches du traîneau. */
+    function noelTrack() {
+      var mel = [
+        76, 0, 76, 0,   76, 0, 0, 0,   76, 0, 76, 0,   76, 0, 0, 0,
+        76, 0, 79, 0,   72, 0, 74, 0,   76, 0, 0, 0,    0, 0, 0, 0,
+        77, 0, 77, 0,   77, 0, 77, 0,   77, 0, 76, 0,   76, 0, 76, 0,
+        76, 0, 74, 0,   74, 0, 76, 0,   74, 0, 0, 0,    79, 0, 0, 0
+      ];
+      return {
+        eighth: 0.21, per: 4, mel: mel,
+        bars: ["C", "C", "C", "C", "C", "C", "G", "C", "F", "F", "C", "C", "C", "G", "G", "C"],
+        chords: CHORD, bassMap: BASS,
+        lead: [["triangle", 0.16, 1.9, 0], ["sine", 0.07, 2.2, 12]],
+        bassPat: [1, 0, 2, 0], bassVol: 0.16, bassDur: 1.6,
+        compPat: [0, 1, 0, 1], comp: ["triangle", 0.03, 0.12], arp: false,
+        drumPat: [0.045, 0.03, 0.045, 0.03]
+      };
+    }
+
     var TRACKS = {};
     function trackFor(key) {
+      if (key === "noel") { if (!TRACKS.noel) TRACKS.noel = noelTrack(); return TRACKS.noel; }
       var sk = key === "daily" ? "culture" : key === "survie" ? "jeuxvideo" : key === "ncis" ? "series" : key === "gastrofr" ? "gastronomie" : key === "marques" ? "france" : key;
       if (!TRACKS[sk]) TRACKS[sk] = SPECS[sk] ? build(SPECS[sk]) : legacy();
       return TRACKS[sk];
@@ -6277,7 +6329,7 @@ body::before {
     /* Trois modes : « theme » (un air par thème), « galaxy » (ambiance spatiale), « off ». */
     var mode = storeGet("pq:music") === "off" ? "off" : storeGet("pq:music") === "galaxy" ? "galaxy" : "theme";
     var wanted = mode !== "off";
-    var cur = THEMES[config.theme] ? config.theme : "mix";
+    var cur = "noel";
     var track = trackFor(cur);
     var ctx = null, master = null, noise = null, timer = 0, playing = false, step = 0, nextTime = 0;
     var gbus = null, gx = { nextPad: 0, nextSpark: 0, nextStar: 0, chord: 0 };
@@ -6424,7 +6476,7 @@ body::before {
       }
     }
 
-    var MODE_LABEL = { theme: "🔊 Musique du thème", galaxy: "🌌 Ambiance galaxie", off: "🔇 Musique coupée" };
+    var MODE_LABEL = { theme: "🎄 Chanson de Noël", galaxy: "🌌 Ambiance galaxie", off: "🔇 Musique coupée" };
     function render() {
       btn.setAttribute("aria-pressed", wanted ? "true" : "false");
       btn.setAttribute("aria-label", MODE_LABEL[mode] + " (toucher pour changer)");
@@ -6449,7 +6501,7 @@ body::before {
           var d = noise.getChannelData(0);
           for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         }
-        if (ctx.resume) ctx.resume();
+        if (ctx.resume) { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); }
         clearInterval(timer);
         chain();
         nextTime = ctx.currentTime + 0.1;
@@ -6530,6 +6582,8 @@ body::before {
     return { toggle: toggle, unlock: unlock, setTheme: setTheme, sfx: sfx, quiet: quiet };
   })();
   document.addEventListener("pointerdown", function () { Music.unlock(); }, true);
+  document.addEventListener("keydown", function () { Music.unlock(); }, true);
+  Music.unlock(); /* tentative dès l'ouverture ; si le navigateur bloque, le premier tap démarre la chanson */
   $("music").addEventListener("click", function () { Music.toggle(); });
 
   function renderBtPanel() {
