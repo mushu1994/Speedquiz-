@@ -761,6 +761,14 @@ body::after {
 }
 .tile[data-key="noel"] .ico { font-size: 36px; }
 .tile[data-key="noel"] .lbl::after { content: " 🎅 50 questions"; font-size: 16px; color: #FFE9A0; }
+.tile[data-key="famille"] {
+  grid-column: 1 / -1; justify-content: center; min-height: 82px; font-size: 24px;
+  background: linear-gradient(135deg, #14532D 0%, #1E7A46 45%, #C1272D 100%) !important;
+  border: 3px solid #FFC93A; border-radius: 22px;
+  box-shadow: 0 6px 0 #0B2E1F, 0 0 26px rgba(255, 201, 58, 0.55);
+}
+.tile[data-key="famille"] .ico { font-size: 36px; }
+.tile[data-key="famille"] .lbl::after { content: " 👨‍👩‍👧 10 questions · jusqu'au 26 déc. minuit"; font-size: 16px; color: #FFE9A0; }
 </style>
 </head>
 <body>
@@ -2255,7 +2263,18 @@ body::after {
     {"c": "Noël", "q": "Quel est le jour de la Saint-Sylvestre ?", "a": ["Le 30 décembre", "Le 31 décembre", "Le 1er janvier", "Le 24 décembre"], "r": 1, "f": "Sylvestre Ier fut pape au IVe siècle.", "d": 2},
     {"c": "Noël", "q": "Dans la chanson « Vive le vent », que souhaite-t-on ?", "a": ["Un joyeux Noël", "Une bonne année", "De la neige", "Des cadeaux"], "r": 0, "f": "« Vive le vent, vive le vent, vive le vent d'hiver » adapte Jingle Bells.", "d": 1},
     {"c": "Noël", "q": "Quel instrument tintinnabule dans « Jingle Bells » ?", "a": ["Des clochettes", "Des grelots de traîneau", "Un carillon", "Des cloches d'église"], "r": 1, "f": "Jingle Bells parlait à l'origine d'une course de traîneaux, pas de Noël.", "d": 3},
-    {"c": "Noël", "q": "Quelle ville alsacienne est surnommée la « capitale de Noël » ?", "a": ["Colmar", "Strasbourg", "Mulhouse", "Obernai"], "r": 1, "f": "Son Christkindelsmärik existe depuis 1570.", "d": 1}
+    {"c": "Noël", "q": "Quelle ville alsacienne est surnommée la « capitale de Noël » ?", "a": ["Colmar", "Strasbourg", "Mulhouse", "Obernai"], "r": 1, "f": "Son Christkindelsmärik existe depuis 1570.", "d": 1},
+    /* Quiz famille Noël 2026 : temporaire, du 25 au 26 décembre 2026 minuit */
+    {"c": "Famille Noël", "q": "Où étaient placées les photos en 2005 ?", "a": ["Dans les WC", "Dans les niches", "Dans les chambres", "Sur le piano"], "r": 3, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Où avons-nous fait Noël en 2008 ?", "a": ["Chez Pépé et Mémé", "Chez Mamie", "À Riorges", "À Branges"], "r": 1, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Où Mémé achetait-elle son fromage ?", "a": ["Mons", "Vaginay", "Carrefour", "Lidl"], "r": 1, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Quelle boisson Mémé préparait-elle le lendemain pour digérer ?", "a": ["Un vin chaud", "Un rince-cochon", "Un thé au citron", "Un grog"], "r": 1, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "De quoi Maman avait-elle le plus peur pour Noël ?", "a": ["Du Père Noël", "Ne pas avoir commandé assez d'huîtres", "Avoir oublié un cadeau pour quelqu'un", "Du moment où Mémé allait faire pleurer Mamie"], "r": 3, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Quelle tradition s'est perdue, en rapport avec la table de Noël ?", "a": ["Faire des toupies avec les litchis", "Asseoir Maman côté cuisine", "Imprimer et décorer des menus de Noël", "Rester des heures à table"], "r": 2, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Qu'est-ce que Pépé faisait uniquement pour Noël ?", "a": ["Il clouait le bec de Mémé", "Il offrait une orange à chacun de ses petits-enfants", "Il nous épatait en chantant les chants de Noël comme un chanteur d'opéra", "Caca"], "r": 2, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Quel cadeau de Noël n'a jamais été offert à Uranie ?", "a": ["Une pantoufle", "Une peluche", "Un bob", "Un os"], "r": 3, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "À quel endroit Papa et Maman mettaient-ils le sapin de Noël ?", "a": ["Vers la montée d'escalier", "Vers la porte d'entrée", "Dans la cuisine", "Dans le salon"], "r": 0, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1},
+    {"c": "Famille Noël", "q": "Combien de cadeaux y avait-il en général au pied du sapin ?", "a": ["2 cadeaux", "10 cadeaux", "20 cadeaux", "Beaucoup trop 😁"], "r": 3, "f": "Souvenir de famille, Noël 2026 ! 🎄", "d": 1}
   ];
 
 
@@ -2397,6 +2416,7 @@ body::after {
 
   var THEMES = {
     noel: { label: "Spécial Noël", icon: "🎄", color: "#C1272D" },
+    famille: { label: "Quiz famille Noël 2026", icon: "🎄", color: "#1E7A46" },
     culture: { label: "Culture générale", icon: "🧠", color: "#D62839" },
     drapeaux: { label: "Drapeaux du monde", icon: "🌍", color: "#00796B" },
     capitales: { label: "Capitales du monde", icon: "🗺️", color: "#2F5BFF" },
@@ -2431,8 +2451,8 @@ body::after {
     mid: { label: "🟡 Intermédiaire", short: "Intermédiaire", d: 2 },
     hard: { label: "🔴 Expert", short: "Expert", d: 3 }
   };
-  var CAT_THEME = { "Noël": "noel", "Jeux vidéo": "jeuxvideo", "Culture France": "france", "Gastronomie": "gastronomie", "Pokémon": "pokemon", "Séries TV": "series", "Les Sims": "sims", "Disney": "disney", "Parcs d'attractions": "parcs" };
-  var SEEN_KEY = { noel: "pq:seen:noel", culture: "pq:seen", drapeaux: "pq:seenflags", jeuxvideo: "pq:seen:jv", france: "pq:seen:fr", gastronomie: "pq:seen:gast", gastrofr: "pq:seen:gastfr", marques: "pq:seen:mq", pokemon: "pq:seen:pk", series: "pq:seen:tv", sims: "pq:seen:sims", disney: "pq:seen:dis", parcs: "pq:seen:parcs", blindtest: "pq:seen:bt", capitales: "pq:seen:cap", ncis: "pq:seen:ncis" };
+  var CAT_THEME = { "Noël": "noel", "Famille Noël": "famille", "Jeux vidéo": "jeuxvideo", "Culture France": "france", "Gastronomie": "gastronomie", "Pokémon": "pokemon", "Séries TV": "series", "Les Sims": "sims", "Disney": "disney", "Parcs d'attractions": "parcs" };
+  var SEEN_KEY = { noel: "pq:seen:noel", famille: "pq:seen:famille", culture: "pq:seen", drapeaux: "pq:seenflags", jeuxvideo: "pq:seen:jv", france: "pq:seen:fr", gastronomie: "pq:seen:gast", gastrofr: "pq:seen:gastfr", marques: "pq:seen:mq", pokemon: "pq:seen:pk", series: "pq:seen:tv", sims: "pq:seen:sims", disney: "pq:seen:dis", parcs: "pq:seen:parcs", blindtest: "pq:seen:bt", capitales: "pq:seen:cap", ncis: "pq:seen:ncis" };
 
   /* Défi du jour : questions de thèmes qui n'existent pas dans les stands habituels. [thème, question, réponses, bonne réponse, anecdote, niveau] */
   var DTOPICS = [["Espace", "🪐"], ["Animaux", "🐾"], ["Corps humain", "🧬"], ["Cinéma", "🎬"], ["Musique", "🎤"], ["Football", "⚽"], ["Mythologie", "🏛️"], ["Inventions", "💡"], ["Économie", "📈"], ["Nature", "🌿"], ["Langue française", "🗣️"], ["Records du monde", "🏆"]];
@@ -3264,7 +3284,7 @@ body::after {
     [741190389,"Kalos",3,"la Forêt de Neuvartault","Pokémon X et Y",5],
     [1173163943,"Alola",3,"Lili'i","Pokémon Soleil et Lune",5],
     [1173163818,"Alola",2,"le thème de la région d'Alola","Pokémon Soleil et Lune",5]];
-  var POOLS = { noel: [], culture: [], jeuxvideo: [], france: [], gastronomie: [], gastrofr: [], marques: [], pokemon: [], series: [], ncis: [], sims: [], disney: [], parcs: [], blindtest: [], capitales: [], daily: [], drapeaux: [] };
+  var POOLS = { noel: [], famille: [], culture: [], jeuxvideo: [], france: [], gastronomie: [], gastrofr: [], marques: [], pokemon: [], series: [], ncis: [], sims: [], disney: [], parcs: [], blindtest: [], capitales: [], daily: [], drapeaux: [] };
   QUESTIONS.forEach(function (q, i) { POOLS[CAT_THEME[q.c] || "culture"].push(i); });
   FLAGS.forEach(function (_, i) { POOLS.drapeaux.push(i); });
   BT.forEach(function (_, i) { POOLS.blindtest.push(i); });
@@ -3386,7 +3406,7 @@ body::after {
 
   /* Chaque question se construit à partir de (thème, numéro, graine) : c'est ce qui permet de la rejouer à l'identique
      (multijoueur, défis par lien). */
-  var TKEYS = ["culture", "drapeaux", "jeuxvideo", "france", "gastronomie", "pokemon", "series", "sims", "disney", "parcs", "blindtest", "capitales", "daily", "ncis", "gastrofr", "marques"];
+  var TKEYS = ["culture", "drapeaux", "jeuxvideo", "france", "gastronomie", "pokemon", "series", "sims", "disney", "parcs", "blindtest", "capitales", "daily", "ncis", "gastrofr", "marques", "famille"];
   var DATA_V = 1;
 
   function flagQ(i) {
@@ -6320,7 +6340,7 @@ body::after {
 
     var TRACKS = {};
     function trackFor(key) {
-      if (key === "noel") { if (!TRACKS.noel) TRACKS.noel = noelTrack(); return TRACKS.noel; }
+      if (key === "noel" || key === "famille") { if (!TRACKS.noel) TRACKS.noel = noelTrack(); return TRACKS.noel; }
       var sk = key === "daily" ? "culture" : key === "survie" ? "jeuxvideo" : key === "ncis" ? "series" : key === "gastrofr" ? "gastronomie" : key === "marques" ? "france" : key;
       if (!TRACKS[sk]) TRACKS[sk] = SPECS[sk] ? build(SPECS[sk]) : legacy();
       return TRACKS[sk];
