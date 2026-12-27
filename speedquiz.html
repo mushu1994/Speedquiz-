@@ -2260,7 +2260,82 @@ body::after {
     {"c": "Jour de l'an", "q": "Le 1er janvier est-il un jour férié en France ?", "a": ["Non, jamais", "Oui", "Seulement à Paris", "Un an sur deux"], "r": 1, "f": "C'est l'un des onze jours fériés nationaux.", "d": 1},
     {"c": "Jour de l'an", "q": "Que fête-t-on le 6 janvier, quelques jours après le Jour de l'an ?", "a": ["La Chandeleur", "L'Épiphanie", "La Saint-Valentin", "Le Mardi gras"], "r": 1, "f": "On y partage la galette des rois et sa fève.", "d": 1},
     {"c": "Jour de l'an", "q": "Comment dit-on « Bonne année » en espagnol ?", "a": ["Buon anno", "Feliz Año Nuevo", "Frohes neues Jahr", "Happy New Year"], "r": 1, "f": "Buon anno est italien, Frohes neues Jahr allemand.", "d": 2},
-    {"c": "Jour de l'an", "q": "Combien de secondes compte le compte à rebours final, de 23 h 59 min 50 s à minuit ?", "a": ["5", "10", "30", "60"], "r": 1, "f": "Dix, neuf, huit… et bonne année !", "d": 1}
+    {"c": "Jour de l'an", "q": "Combien de secondes compte le compte à rebours final, de 23 h 59 min 50 s à minuit ?", "a": ["5", "10", "30", "60"], "r": 1, "f": "Dix, neuf, huit… et bonne année !", "d": 1},
+    /* ACTUALITE_DU_JOUR_DEBUT — bloc remplacé chaque matin par la tâche quotidienne.
+       Garder exactement 18 questions et la catégorie « Actualité du jour » pour ne pas
+       décaler les indices des questions suivantes. Mettre aussi à jour la date dans le
+       libellé du thème « actualite » et la clé SEEN_KEY datée. */
+    {"c": "Actualité du jour", "q": "Quel grand magasin parisien ferme définitivement ce dimanche 27 décembre, après 170 ans d'existence ?", "a": ["Les Galeries Lafayette", "Le BHV Marais", "Le Printemps Haussmann", "La Samaritaine"], "r": 1, "f": "Le Bazar de l'Hôtel de Ville, ouvert en 1856 rue de Rivoli, baisse le rideau faute de repreneur.", "d": 1},
+    {"c": "Actualité du jour", "q": "En quelle année le BHV de Paris avait-il ouvert ses portes ?", "a": ["1789", "1856", "1900", "1945"], "r": 1, "f": "Il a ouvert en 1856, face à l'Hôtel de Ville de Paris.", "d": 2},
+    {"c": "Actualité du jour", "q": "Qui est en tête du classement 2026 des personnalités préférées des Français, publié ce week-end ?", "a": ["Zinédine Zidane", "Omar Sy", "Jean-Jacques Goldman", "Thomas Pesquet"], "r": 2, "f": "Jean-Jacques Goldman conserve la première place, devant Zidane et Léon Marchand.", "d": 1},
+    {"c": "Actualité du jour", "q": "Quel nageur monte sur le podium des personnalités préférées des Français en 2026, à la 3e place ?", "a": ["Florent Manaudou", "Léon Marchand", "Camille Lacourt", "Alain Bernard"], "r": 1, "f": "Léon Marchand passe de la 12e à la 3e place du classement du JDD.", "d": 1},
+    {"c": "Actualité du jour", "q": "À quelle place Teddy Riner chute-t-il dans ce classement des personnalités préférées ?", "a": ["10e", "25e", "50e", "85e"], "r": 3, "f": "Troisième en 2024 puis dixième en 2025, il tombe à la 85e place après son entrée en politique.", "d": 2},
+    {"c": "Actualité du jour", "q": "Où Teddy Riner a-t-il tenu son tout premier meeting de campagne présidentielle, samedi soir ?", "a": ["En Guadeloupe", "À Marseille", "À Paris", "En Martinique"], "r": 0, "f": "Aux Abymes, en Guadeloupe, devant environ 400 personnes.", "d": 1},
+    {"c": "Actualité du jour", "q": "Quel sujet Teddy Riner a-t-il mis en avant lors de ce meeting en Guadeloupe ?", "a": ["Le prix de l'essence", "L'accès à l'eau", "Les retraites", "Le football"], "r": 1, "f": "Il promet un « grand plan eau » pour régler les coupures d'eau dans l'archipel.", "d": 2},
+    {"c": "Actualité du jour", "q": "Quel pays élit son président ce dimanche 27 décembre, avec un candidat soutenu par le mouvement étudiant ?", "a": ["La Croatie", "La Serbie", "La Bulgarie", "La Roumanie"], "r": 1, "f": "En Serbie, le professeur de chimie Radomir Saicic est le favori du scrutin.", "d": 2},
+    {"c": "Actualité du jour", "q": "Combien d'électeurs serbes sont appelés aux urnes pour cette présidentielle ?", "a": ["Environ 1 million", "Environ 3 millions", "Environ 6,4 millions", "Environ 10 millions"], "r": 2, "f": "Quelque 6,4 millions d'électeurs peuvent voter dans environ 8 300 bureaux.", "d": 3},
+    {"c": "Actualité du jour", "q": "La marche pour le vivre-ensemble arrivée ce dimanche à Trappes était partie de quelle ville ?", "a": ["Lyon", "Marseille", "Bordeaux", "Nantes"], "r": 1, "f": "Partie du Vieux-Port de Marseille le 23 novembre, elle a parcouru près de 800 km à pied.", "d": 1},
+    {"c": "Actualité du jour", "q": "Combien de kilomètres environ les marcheurs Marseille–Trappes ont-ils parcourus ?", "a": ["Environ 300 km", "Environ 500 km", "Environ 800 km", "Environ 1 200 km"], "r": 2, "f": "Près de 800 kilomètres en 35 jours de route, contre le racisme et la haine.", "d": 2},
+    {"c": "Actualité du jour", "q": "Quel club de rugby joue ce dimanche son dernier match à l'Arena de Nanterre, contre le Stade Français ?", "a": ["Le Stade Toulousain", "Le Racing 92", "La Rochelle", "Bordeaux Bègles"], "r": 1, "f": "Le Racing 92 quitte Nanterre après neuf ans, direction le stade Yves-du-Manoir de Colombes.", "d": 1},
+    {"c": "Actualité du jour", "q": "Combien de points Victor Wembanyama a-t-il marqués le jour de Noël contre les Knicks de New York ?", "a": ["25 points", "32 points", "41 points", "50 points"], "r": 2, "f": "41 points et 13 rebonds dans la victoire des Spurs 93-91, malgré une entorse à la cheville.", "d": 2},
+    {"c": "Actualité du jour", "q": "Pourquoi Wembanyama est-il incertain pour le match de ce dimanche contre Atlanta ?", "a": ["Une grippe", "Une entorse à la cheville gauche", "Un genou douloureux", "Une suspension"], "r": 1, "f": "Il s'est tordu la cheville gauche en retombant sur le pied de Karl-Anthony Towns à Noël.", "d": 2},
+    {"c": "Actualité du jour", "q": "Quel cycliste a remporté ce dimanche la manche de Coupe du monde de cyclo-cross de Gavere, en Belgique ?", "a": ["Wout van Aert", "Mathieu van der Poel", "Thibau Nys", "Tom Pidcock"], "r": 1, "f": "Mathieu van der Poel gagne à Gavere pour la cinquième année de suite, malgré une chute.", "d": 2},
+    {"c": "Actualité du jour", "q": "Quelle joueuse de tennis a battu Aryna Sabalenka 6-3, 6-1 ce dimanche lors du tournoi d'exhibition « The Six » en Corée du Sud ?", "a": ["Coco Gauff", "Iga Swiatek", "Mirra Andreeva", "Elena Rybakina"], "r": 2, "f": "Mirra Andreeva, numéro 2 mondiale, remporte la première édition du tournoi à Incheon.", "d": 3},
+    {"c": "Actualité du jour", "q": "Où le Premier ministre Sébastien Lecornu passera-t-il le réveillon de la Saint-Sylvestre ?", "a": ["À Matignon", "En Guyane, auprès des troupes", "À La Réunion", "En Nouvelle-Calédonie"], "r": 1, "f": "Il sera en Guyane auprès des militaires engagés contre l'orpaillage illégal.", "d": 2},
+    {"c": "Actualité du jour", "q": "Que s'est-il passé en Ukraine juste après l'expiration de la trêve de Noël de 48 heures ?", "a": ["Un accord de paix a été signé", "Des explosions ont été signalées à Kyiv", "Les élections ont été annoncées", "Le pays a rejoint l'Union européenne"], "r": 1, "f": "Des frappes russes ont repris dès la fin de la trêve, dans la nuit du 25 au 26 décembre.", "d": 2},
+    /* ACTUALITE_DU_JOUR_FIN */
+    /* A_SAVOIR_DEBUT — 50 questions intemporelles, catégorie « À savoir ». */
+    {"c": "À savoir", "q": "Combien de temps faut-il se laver les mains pour bien les désinfecter ?", "a": ["5 secondes", "20 secondes", "1 minute", "2 minutes"], "r": 1, "f": "Environ 20 secondes avec du savon, le temps de chanter « Joyeux anniversaire » deux fois.", "d": 1},
+    {"c": "À savoir", "q": "Quel numéro appeler en France en cas d'urgence médicale grave ?", "a": ["Le 15", "Le 17", "Le 18", "Le 112 uniquement"], "r": 0, "f": "Le 15, c'est le SAMU. Le 112 fonctionne aussi partout en Europe.", "d": 1},
+    {"c": "À savoir", "q": "Quel est le numéro d'urgence européen, valable dans toute l'Union européenne ?", "a": ["Le 911", "Le 112", "Le 999", "Le 000"], "r": 1, "f": "Le 112 est gratuit et fonctionne dans tous les pays de l'Union européenne.", "d": 1},
+    {"c": "À savoir", "q": "Combien d'os compte environ le squelette d'un adulte ?", "a": ["106", "206", "306", "406"], "r": 1, "f": "Environ 206 os chez l'adulte, contre près de 300 à la naissance.", "d": 2},
+    {"c": "À savoir", "q": "Quel organe produit l'insuline ?", "a": ["Le foie", "Le pancréas", "La rate", "Le rein"], "r": 1, "f": "Le pancréas sécrète l'insuline, qui régule le sucre dans le sang.", "d": 2},
+    {"c": "À savoir", "q": "Combien de litres d'eau le corps humain contient-il environ, en proportion ?", "a": ["Environ 30 %", "Environ 45 %", "Environ 60 %", "Environ 90 %"], "r": 2, "f": "Le corps d'un adulte est composé d'environ 60 % d'eau.", "d": 2},
+    {"c": "À savoir", "q": "Pourquoi le ciel est-il bleu ?", "a": ["À cause de la mer", "L'air diffuse davantage la lumière bleue", "À cause de l'ozone bleu", "C'est un reflet des nuages"], "r": 1, "f": "Les molécules de l'air dispersent surtout les courtes longueurs d'onde, donc le bleu.", "d": 2},
+    {"c": "À savoir", "q": "Quelle est la vitesse de la lumière dans le vide, environ ?", "a": ["300 km/s", "3 000 km/s", "30 000 km/s", "300 000 km/s"], "r": 3, "f": "Environ 300 000 kilomètres par seconde, soit 7 fois le tour de la Terre en une seconde.", "d": 2},
+    {"c": "À savoir", "q": "Combien de temps la Terre met-elle pour faire le tour du Soleil ?", "a": ["365 jours et environ 6 heures", "360 jours", "12 mois pile", "400 jours"], "r": 0, "f": "365 jours et un quart environ : d'où les années bissextiles tous les 4 ans.", "d": 1},
+    {"c": "À savoir", "q": "Quelle planète est la plus grande du système solaire ?", "a": ["Saturne", "Jupiter", "Neptune", "La Terre"], "r": 1, "f": "Jupiter est si grosse qu'on pourrait y faire tenir plus de 1 300 Terres.", "d": 1},
+    {"c": "À savoir", "q": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?", "a": ["L'oxygène", "L'azote", "Le dioxyde de carbone", "L'hydrogène"], "r": 2, "f": "Elles absorbent le CO2 et rejettent de l'oxygène.", "d": 1},
+    {"c": "À savoir", "q": "Combien de pattes a une araignée ?", "a": ["6", "8", "10", "12"], "r": 1, "f": "Huit pattes : ce n'est donc pas un insecte, qui n'en a que six.", "d": 1},
+    {"c": "À savoir", "q": "Quel animal est le plus rapide sur terre ?", "a": ["Le lion", "Le guépard", "L'antilope", "Le cheval"], "r": 1, "f": "Le guépard peut dépasser 100 km/h sur de courtes distances.", "d": 1},
+    {"c": "À savoir", "q": "Combien de cœurs possède une pieuvre ?", "a": ["1", "2", "3", "4"], "r": 2, "f": "Trois cœurs : deux pour les branchies, un pour le reste du corps.", "d": 3},
+    {"c": "À savoir", "q": "Quel est le plus grand océan de la planète ?", "a": ["L'Atlantique", "L'océan Indien", "Le Pacifique", "L'océan Arctique"], "r": 2, "f": "Le Pacifique couvre environ un tiers de la surface de la Terre.", "d": 1},
+    {"c": "À savoir", "q": "Quel pays compte le plus d'habitants au monde ?", "a": ["La Chine", "L'Inde", "Les États-Unis", "L'Indonésie"], "r": 1, "f": "L'Inde a dépassé la Chine en 2023, avec plus de 1,4 milliard d'habitants.", "d": 2},
+    {"c": "À savoir", "q": "Quelle est la plus longue rivière du monde ?", "a": ["L'Amazone", "Le Nil", "Le Mississippi", "Le Danube"], "r": 1, "f": "Le Nil, environ 6 650 km, devance de peu l'Amazone, qui charrie bien plus d'eau.", "d": 2},
+    {"c": "À savoir", "q": "Dans quel pays se trouve la ville de Sydney ?", "a": ["En Nouvelle-Zélande", "En Australie", "Au Canada", "En Afrique du Sud"], "r": 1, "f": "Sydney est en Australie, mais ce n'est pas la capitale : c'est Canberra.", "d": 1},
+    {"c": "À savoir", "q": "Combien de pays compte l'Union européenne ?", "a": ["25", "27", "28", "30"], "r": 1, "f": "27 pays depuis le départ du Royaume-Uni en 2020.", "d": 2},
+    {"c": "À savoir", "q": "En quelle année l'euro est-il devenu la monnaie du quotidien en France ?", "a": ["1999", "2002", "2005", "2010"], "r": 1, "f": "Les pièces et billets en euros sont arrivés le 1er janvier 2002.", "d": 2},
+    {"c": "À savoir", "q": "Combien de centimes y a-t-il dans 2,50 euros ?", "a": ["25", "150", "250", "2 500"], "r": 2, "f": "1 euro = 100 centimes, donc 2,50 euros = 250 centimes.", "d": 1},
+    {"c": "À savoir", "q": "Que signifie « TTC » sur une facture ?", "a": ["Taxes comprises", "Toutes taxes comprises", "Tarif tout compris", "Taxe technique centrale"], "r": 1, "f": "TTC = toutes taxes comprises, le prix final que l'on paie.", "d": 1},
+    {"c": "À savoir", "q": "Combien de jours compte une année bissextile ?", "a": ["364", "365", "366", "367"], "r": 2, "f": "366 jours, avec un 29 février ajouté presque tous les 4 ans.", "d": 1},
+    {"c": "À savoir", "q": "Quel mois compte le moins de jours ?", "a": ["Janvier", "Février", "Avril", "Novembre"], "r": 1, "f": "Février compte 28 jours, 29 les années bissextiles.", "d": 1},
+    {"c": "À savoir", "q": "Combien de minutes y a-t-il dans une journée ?", "a": ["1 200", "1 440", "1 800", "2 400"], "r": 1, "f": "24 heures × 60 minutes = 1 440 minutes.", "d": 2},
+    {"c": "À savoir", "q": "À quelle température l'eau bout-elle au niveau de la mer ?", "a": ["90 °C", "100 °C", "110 °C", "120 °C"], "r": 1, "f": "100 °C au niveau de la mer ; moins en altitude, où la pression est plus faible.", "d": 1},
+    {"c": "À savoir", "q": "Quel métal est liquide à température ambiante ?", "a": ["Le plomb", "Le mercure", "L'étain", "Le zinc"], "r": 1, "f": "Le mercure est le seul métal liquide à température ambiante, et il est toxique.", "d": 3},
+    {"c": "À savoir", "q": "De quoi est principalement composé le Soleil ?", "a": ["De lave", "D'hydrogène et d'hélium", "De fer", "De charbon"], "r": 1, "f": "Surtout de l'hydrogène, transformé en hélium par fusion nucléaire.", "d": 2},
+    {"c": "À savoir", "q": "Combien de temps faut-il à la Lune pour faire le tour de la Terre ?", "a": ["Environ 7 jours", "Environ 14 jours", "Environ 27 jours", "Environ 60 jours"], "r": 2, "f": "Environ 27 jours, ce qui explique le cycle des phases d'environ un mois.", "d": 2},
+    {"c": "À savoir", "q": "Quel inventeur est associé à l'ampoule électrique moderne ?", "a": ["Alexander Graham Bell", "Thomas Edison", "Nikola Tesla", "Guglielmo Marconi"], "r": 1, "f": "Edison a mis au point une ampoule durable et le réseau pour l'alimenter, en 1879.", "d": 2},
+    {"c": "À savoir", "q": "En quelle année le premier iPhone est-il sorti ?", "a": ["2005", "2007", "2010", "2012"], "r": 1, "f": "Présenté par Steve Jobs en janvier 2007, sorti en juin de la même année.", "d": 2},
+    {"c": "À savoir", "q": "Que signifie le « www » au début d'une adresse de site web ?", "a": ["World Wide Web", "Web World Wide", "Wide World Web", "World Web Window"], "r": 0, "f": "World Wide Web, la « toile mondiale » inventée au CERN en 1989.", "d": 2},
+    {"c": "À savoir", "q": "Combien d'octets y a-t-il dans un kilo-octet (en informatique courante) ?", "a": ["100", "512", "1 000 ou 1 024", "10 000"], "r": 2, "f": "1 000 octets en usage courant, 1 024 en binaire strict (kibioctet).", "d": 3},
+    {"c": "À savoir", "q": "Quel mot de passe est le plus sûr ?", "a": ["Son prénom et sa date de naissance", "Une longue phrase secrète unique", "123456", "Le même partout, mais compliqué"], "r": 1, "f": "Long, unique pour chaque compte, et idéalement stocké dans un gestionnaire de mots de passe.", "d": 1},
+    {"c": "À savoir", "q": "Que faut-il faire si un e-mail urgent demande de cliquer pour « vérifier son compte bancaire » ?", "a": ["Cliquer vite", "Répondre avec ses codes", "Ne pas cliquer et passer par le site officiel", "Transférer à ses contacts"], "r": 2, "f": "C'est la technique classique du phishing : on va soi-même sur le site ou l'app officielle.", "d": 1},
+    {"c": "À savoir", "q": "Combien de temps de sommeil un adulte a-t-il besoin en moyenne ?", "a": ["4 à 5 heures", "7 à 9 heures", "10 à 12 heures", "Peu importe"], "r": 1, "f": "La plupart des adultes ont besoin de 7 à 9 heures par nuit.", "d": 1},
+    {"c": "À savoir", "q": "Quelle vitamine le corps fabrique-t-il grâce au soleil ?", "a": ["La vitamine A", "La vitamine C", "La vitamine D", "La vitamine B12"], "r": 2, "f": "La vitamine D, importante pour les os et le système immunitaire.", "d": 2},
+    {"c": "À savoir", "q": "Combien de verres d'eau est-il conseillé de boire par jour, en ordre de grandeur ?", "a": ["2 verres", "6 à 8 verres", "15 verres", "Aucun, les aliments suffisent"], "r": 1, "f": "Environ 1,5 litre d'eau par jour en plus de celle des aliments, soit 6 à 8 verres.", "d": 1},
+    {"c": "À savoir", "q": "Que doit-on faire en premier face à une brûlure légère ?", "a": ["Mettre du beurre", "Refroidir à l'eau tiède 15 minutes", "Percer la cloque", "Mettre de la glace directement"], "r": 1, "f": "Refroidir sous l'eau à température ambiante pendant au moins 15 minutes.", "d": 2},
+    {"c": "À savoir", "q": "Combien de dents possède un adulte, dents de sagesse comprises ?", "a": ["28", "30", "32", "36"], "r": 2, "f": "32 dents avec les 4 dents de sagesse, quand elles sont toutes présentes.", "d": 2},
+    {"c": "À savoir", "q": "Quel est l'organe le plus lourd du corps humain ?", "a": ["Le foie", "Le cerveau", "La peau", "Le cœur"], "r": 2, "f": "La peau pèse environ 4 à 5 kilos chez un adulte.", "d": 2},
+    {"c": "À savoir", "q": "Quelle langue compte le plus de locuteurs natifs au monde ?", "a": ["L'anglais", "L'espagnol", "Le mandarin", "L'hindi"], "r": 2, "f": "Le mandarin, avec plus de 900 millions de locuteurs natifs.", "d": 2},
+    {"c": "À savoir", "q": "Combien de lettres compte l'alphabet français ?", "a": ["24", "26", "28", "30"], "r": 1, "f": "26 lettres, de A à Z.", "d": 1},
+    {"c": "À savoir", "q": "Qui a peint « La Joconde » ?", "a": ["Michel-Ange", "Raphaël", "Léonard de Vinci", "Rembrandt"], "r": 2, "f": "Léonard de Vinci, au début du XVIe siècle. Le tableau est au musée du Louvre.", "d": 1},
+    {"c": "À savoir", "q": "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?", "a": ["1959", "1969", "1979", "1989"], "r": 1, "f": "Le 20 juillet 1969, avec Neil Armstrong et Buzz Aldrin (Apollo 11).", "d": 1},
+    {"c": "À savoir", "q": "Quel mur est tombé le 9 novembre 1989 ?", "a": ["Le mur d'Hadrien", "Le mur de Berlin", "La Grande Muraille", "Le mur des Lamentations"], "r": 1, "f": "La chute du mur de Berlin a ouvert la voie à la réunification allemande.", "d": 1},
+    {"c": "À savoir", "q": "Combien de joueurs d'une même équipe de football sont sur le terrain ?", "a": ["9", "10", "11", "12"], "r": 2, "f": "11 joueurs, gardien compris.", "d": 1},
+    {"c": "À savoir", "q": "Tous les combien d'années ont lieu les Jeux olympiques d'été ?", "a": ["Tous les 2 ans", "Tous les 3 ans", "Tous les 4 ans", "Tous les 5 ans"], "r": 2, "f": "Tous les 4 ans, en alternance avec les Jeux d'hiver deux ans plus tard.", "d": 1},
+    {"c": "À savoir", "q": "Quel déchet met le plus de temps à se dégrader dans la nature ?", "a": ["Un trognon de pomme", "Un journal", "Une bouteille en verre", "Une peau de banane"], "r": 2, "f": "Le verre met des milliers d'années à disparaître, d'où l'intérêt du recyclage.", "d": 2},
+    {"c": "À savoir", "q": "Que signifie le sigle « CO2 » ?", "a": ["Monoxyde de carbone", "Dioxyde de carbone", "Carbone oxygéné", "Dioxygène de carbone"], "r": 1, "f": "Le dioxyde de carbone, principal gaz à effet de serre émis par les activités humaines.", "d": 1}
+    /* A_SAVOIR_FIN */
   ];
 
 
@@ -2402,6 +2477,8 @@ body::after {
 
   var THEMES = {
     nouvelan: { label: "Jour de l'an", icon: "🎆", color: "#6D28D9" },
+    actualite: { label: "Actualité du jour — 27 déc.", icon: "📰", color: "#0E7490" },
+    asavoir: { label: "À savoir", icon: "💡", color: "#B45309" },
     culture: { label: "Culture générale", icon: "🧠", color: "#D62839" },
     drapeaux: { label: "Drapeaux du monde", icon: "🌍", color: "#00796B" },
     capitales: { label: "Capitales du monde", icon: "🗺️", color: "#2F5BFF" },
@@ -2429,15 +2506,15 @@ body::after {
     t10: { type: "time", ms: 10 * 60000, label: "10 minutes" },
     surv: { type: "surv", label: "Survie", hidden: true }
   };
-  var MIX_THEMES = ["nouvelan", "culture", "drapeaux", "capitales", "jeuxvideo", "france", "gastronomie", "gastrofr", "marques", "pokemon", "series", "ncis", "sims", "disney", "parcs"];
+  var MIX_THEMES = ["nouvelan", "actualite", "asavoir", "culture", "drapeaux", "capitales", "jeuxvideo", "france", "gastronomie", "gastrofr", "marques", "pokemon", "series", "ncis", "sims", "disney", "parcs"];
   var LEVELS = {
     all: { label: "🎯 Tous niveaux", short: "Tous niveaux" },
     easy: { label: "🟢 Facile", short: "Facile", d: 1 },
     mid: { label: "🟡 Intermédiaire", short: "Intermédiaire", d: 2 },
     hard: { label: "🔴 Expert", short: "Expert", d: 3 }
   };
-  var CAT_THEME = { "Jour de l'an": "nouvelan", "Jeux vidéo": "jeuxvideo", "Culture France": "france", "Gastronomie": "gastronomie", "Pokémon": "pokemon", "Séries TV": "series", "Les Sims": "sims", "Disney": "disney", "Parcs d'attractions": "parcs" };
-  var SEEN_KEY = { nouvelan: "pq:seen:nouvelan", culture: "pq:seen", drapeaux: "pq:seenflags", jeuxvideo: "pq:seen:jv", france: "pq:seen:fr", gastronomie: "pq:seen:gast", gastrofr: "pq:seen:gastfr", marques: "pq:seen:mq", pokemon: "pq:seen:pk", series: "pq:seen:tv", sims: "pq:seen:sims", disney: "pq:seen:dis", parcs: "pq:seen:parcs", blindtest: "pq:seen:bt", capitales: "pq:seen:cap", ncis: "pq:seen:ncis" };
+  var CAT_THEME = { "Jour de l'an": "nouvelan", "Actualité du jour": "actualite", "À savoir": "asavoir", "Jeux vidéo": "jeuxvideo", "Culture France": "france", "Gastronomie": "gastronomie", "Pokémon": "pokemon", "Séries TV": "series", "Les Sims": "sims", "Disney": "disney", "Parcs d'attractions": "parcs" };
+  var SEEN_KEY = { nouvelan: "pq:seen:nouvelan", actualite: "pq:seen:actu:2026-12-27", asavoir: "pq:seen:asavoir", culture: "pq:seen", drapeaux: "pq:seenflags", jeuxvideo: "pq:seen:jv", france: "pq:seen:fr", gastronomie: "pq:seen:gast", gastrofr: "pq:seen:gastfr", marques: "pq:seen:mq", pokemon: "pq:seen:pk", series: "pq:seen:tv", sims: "pq:seen:sims", disney: "pq:seen:dis", parcs: "pq:seen:parcs", blindtest: "pq:seen:bt", capitales: "pq:seen:cap", ncis: "pq:seen:ncis" };
 
   /* Défi du jour : questions de thèmes qui n'existent pas dans les stands habituels. [thème, question, réponses, bonne réponse, anecdote, niveau] */
   var DTOPICS = [["Espace", "🪐"], ["Animaux", "🐾"], ["Corps humain", "🧬"], ["Cinéma", "🎬"], ["Musique", "🎤"], ["Football", "⚽"], ["Mythologie", "🏛️"], ["Inventions", "💡"], ["Économie", "📈"], ["Nature", "🌿"], ["Langue française", "🗣️"], ["Records du monde", "🏆"]];
@@ -3269,7 +3346,7 @@ body::after {
     [741190389,"Kalos",3,"la Forêt de Neuvartault","Pokémon X et Y",5],
     [1173163943,"Alola",3,"Lili'i","Pokémon Soleil et Lune",5],
     [1173163818,"Alola",2,"le thème de la région d'Alola","Pokémon Soleil et Lune",5]];
-  var POOLS = { nouvelan: [], culture: [], jeuxvideo: [], france: [], gastronomie: [], gastrofr: [], marques: [], pokemon: [], series: [], ncis: [], sims: [], disney: [], parcs: [], blindtest: [], capitales: [], daily: [], drapeaux: [] };
+  var POOLS = { nouvelan: [], actualite: [], asavoir: [], culture: [], jeuxvideo: [], france: [], gastronomie: [], gastrofr: [], marques: [], pokemon: [], series: [], ncis: [], sims: [], disney: [], parcs: [], blindtest: [], capitales: [], daily: [], drapeaux: [] };
   QUESTIONS.forEach(function (q, i) { POOLS[CAT_THEME[q.c] || "culture"].push(i); });
   FLAGS.forEach(function (_, i) { POOLS.drapeaux.push(i); });
   BT.forEach(function (_, i) { POOLS.blindtest.push(i); });
@@ -3391,7 +3468,7 @@ body::after {
 
   /* Chaque question se construit à partir de (thème, numéro, graine) : c'est ce qui permet de la rejouer à l'identique
      (multijoueur, défis par lien). */
-  var TKEYS = ["culture", "drapeaux", "jeuxvideo", "france", "gastronomie", "pokemon", "series", "sims", "disney", "parcs", "blindtest", "capitales", "daily", "ncis", "gastrofr", "marques"];
+  var TKEYS = ["culture", "drapeaux", "jeuxvideo", "france", "gastronomie", "pokemon", "series", "sims", "disney", "parcs", "blindtest", "capitales", "daily", "ncis", "gastrofr", "marques", "actualite", "asavoir"];
   var DATA_V = 1;
 
   function flagQ(i) {
@@ -3556,7 +3633,7 @@ body::after {
   }
 
   /* ---------- Mode Survie : toutes les catégories mélangées, on continue tant qu'on ne se trompe pas ---------- */
-  var SURV_CATS = ["culture", "drapeaux", "capitales", "jeuxvideo", "france", "gastronomie", "gastrofr", "pokemon", "series", "ncis", "sims", "disney", "parcs", "blindtest", "daily", "marques", "nouvelan"];
+  var SURV_CATS = ["culture", "drapeaux", "capitales", "jeuxvideo", "france", "gastronomie", "gastrofr", "pokemon", "series", "ncis", "sims", "disney", "parcs", "blindtest", "daily", "marques", "nouvelan", "actualite", "asavoir"];
   /* Catégories choisies : un nombre (une case par catégorie). L'ordre de SURV_CATS ne doit jamais changer. */
   var SURV_ALL = (1 << SURV_CATS.length) - 1;
   function maskOfCats(list) { var m = 0; list.forEach(function (c) { var i = SURV_CATS.indexOf(c); if (i >= 0) m |= 1 << i; }); return m; }
@@ -6327,7 +6404,7 @@ body::after {
     var TRACKS = {};
     function trackFor(key) {
       if (key === "nouvelan") { if (!TRACKS.nouvelan) TRACKS.nouvelan = nouvelAnTrack(); return TRACKS.nouvelan; }
-      var sk = key === "daily" ? "culture" : key === "survie" ? "jeuxvideo" : key === "ncis" ? "series" : key === "gastrofr" ? "gastronomie" : key === "marques" ? "france" : key;
+      var sk = key === "daily" ? "culture" : key === "survie" ? "jeuxvideo" : key === "ncis" ? "series" : key === "gastrofr" ? "gastronomie" : key === "marques" ? "france" : key === "actualite" || key === "asavoir" ? "culture" : key;
       if (!TRACKS[sk]) TRACKS[sk] = SPECS[sk] ? build(SPECS[sk]) : legacy();
       return TRACKS[sk];
     }
