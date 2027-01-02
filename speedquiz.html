@@ -161,6 +161,8 @@ h1 {
 .fb h2.good { color: var(--good-text); }
 .fb h2.bad { color: var(--bad-text); }
 .fb p { margin: 0 0 14px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); }
+.fb .fbexpl { background: rgba(255, 209, 102, 0.16); border-left: 4px solid #FFD166; border-radius: 10px; padding: 10px 12px; font-size: 16px; line-height: 1.45; }
+.fb .fbexpl:empty { display: none; }
 
 /* Résultat */
 .result { justify-content: center; gap: 20px; }
@@ -342,6 +344,7 @@ h1 { font-size: clamp(40px, 12vw, 56px); }
 .tvq h2 { font-family: var(--display); font-size: clamp(20px, min(4.2vw, 6vh), 50px); line-height: 1.15; margin: 0; }
 .tvflag { font-size: clamp(54px, min(12vw, 16vh), 130px); line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .tiles4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tvexpl { margin: 0; text-align: center; font-size: clamp(15px, min(2.6vw, 3.6vh), 28px); line-height: 1.35; font-weight: 700; color: #FFE9A8; }
 .t4 { display: flex; align-items: center; gap: 12px; position: relative; border-radius: 18px; padding: clamp(10px, min(2.4vw, 2.8vh), 26px); color: #fff;
   font-family: var(--display); font-weight: 800; font-size: clamp(16px, min(2.7vw, 4vh), 32px); line-height: 1.15; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.26);
   transition: transform .3s, opacity .3s, filter .3s; text-align: left; }
@@ -388,6 +391,7 @@ h1 { font-size: clamp(40px, 12vw, 56px); }
 .padq small { color: var(--on-bg-soft); font-weight: 700; }
 .padq p { margin: 2px 0 0; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.2; }
 .padmsg { margin: 0; text-align: center; font-weight: 800; font-size: 18px; color: var(--accent); min-height: 1.3em; }
+.padexpl { margin: 0; text-align: center; font-size: 15px; line-height: 1.4; color: #FFE9A8; }
 .pad4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 44vh; }
 .p4 { border: 0; border-radius: 22px; color: #fff; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.15; display: grid; place-items: center; align-content: center; gap: 6px; padding: 10px;
   box-shadow: 0 7px 0 rgba(0, 0, 0, 0.3); transition: transform .08s, box-shadow .08s, opacity .2s; }
@@ -860,6 +864,7 @@ html, body {
     <div class="ringwrap" id="tv-ringwrap" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="prg" id="tv-ring" cx="50" cy="50" r="45"/></svg><b id="tv-secs">15</b></div>
     <div class="tvq" id="tv-q"><div class="tvflag" id="tv-flag" aria-hidden="true" hidden></div><h2 id="tv-qtext"></h2></div>
     <div class="tiles4" id="tv-ans"></div>
+    <p class="tvexpl" id="tv-expl" hidden></p>
     <div class="avs" id="tv-av"></div>
     <ol class="lb" id="tv-board" hidden aria-label="Classement"></ol>
     <div class="podium" id="tv-podium" hidden></div>
@@ -872,6 +877,7 @@ html, body {
     <div class="padbar" aria-hidden="true"><span id="pad-bar"></span></div>
     <div class="padq"><small id="pad-cat"></small><p id="pad-q"></p></div>
     <p class="padmsg" id="pad-msg" role="status" aria-live="polite"></p>
+    <p class="padexpl" id="pad-expl" hidden></p>
     <div class="pad4" id="pad-btns"></div>
     <div class="padres" id="pad-res" hidden></div>
     <button class="btn ghost joker" id="pad-joker" type="button" aria-pressed="false">⚡ Quitte ou double</button>
@@ -938,6 +944,8 @@ html, body {
     <h3 class="ph">Badges <small id="pcount"></small></h3>
     <div class="pbadges" id="pbadges"></div>
     <p class="mpnote" id="psave"></p>
+    <p class="mpnote" id="pseen"></p>
+    <button class="btn ghost" id="presetseen" type="button">🔄 Réinitialiser les questions déjà vues</button>
     <button class="btn ghost" id="pback" type="button">← Retour</button>
   </section>
 
@@ -981,6 +989,7 @@ html, body {
     <div class="fb" id="fb" role="status" aria-live="polite" hidden>
       <h2 id="fbtitle"></h2>
       <p id="fbtext"></p>
+      <p class="fbexpl" id="fbexpl"></p>
       <button class="btn" id="next" type="button">Question suivante</button>
     </div>
   </section>
@@ -2370,6 +2379,7 @@ html, body {
   var $ = function (id) { return document.getElementById(id); };
   var storeGet = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
   var storeSet = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } };
+  var storeRemove = function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* stockage indisponible */ } };
   var fmt = function (n) { return n.toLocaleString("fr-FR"); };
 
   var THEMES = {
@@ -2410,7 +2420,7 @@ html, body {
     hard: { label: "🔴 Expert", short: "Expert", d: 3 }
   };
   var CAT_THEME = { "Actualité du jour": "actualite", "À savoir": "asavoir", "Jeux vidéo": "jeuxvideo", "Culture France": "france", "Gastronomie": "gastronomie", "Pokémon": "pokemon", "Séries TV": "series", "Les Sims": "sims", "Disney": "disney", "Parcs d'attractions": "parcs" };
-  var SEEN_KEY = { actualite: "pq:seen:actu:2027-01-02", asavoir: "pq:seen:asavoir", culture: "pq:seen", drapeaux: "pq:seenflags", jeuxvideo: "pq:seen:jv", france: "pq:seen:fr", gastronomie: "pq:seen:gast", gastrofr: "pq:seen:gastfr", marques: "pq:seen:mq", pokemon: "pq:seen:pk", series: "pq:seen:tv", sims: "pq:seen:sims", disney: "pq:seen:dis", parcs: "pq:seen:parcs", blindtest: "pq:seen:bt", capitales: "pq:seen:cap", ncis: "pq:seen:ncis" };
+  var SEEN_KEY = { actualite: "pq:seen:actu:2027-01-02", asavoir: "pq:seen:asavoir", culture: "pq:seen", drapeaux: "pq:seenflags", jeuxvideo: "pq:seen:jv", france: "pq:seen:fr", gastronomie: "pq:seen:gast", gastrofr: "pq:seen:gastfr", marques: "pq:seen:mq", pokemon: "pq:seen:pk", series: "pq:seen:tv", sims: "pq:seen:sims", disney: "pq:seen:dis", parcs: "pq:seen:parcs", blindtest: "pq:seen:bt", capitales: "pq:seen:cap", ncis: "pq:seen:ncis", daily: "pq:seen:daily" };
 
   /* Défi du jour : questions de thèmes qui n'existent pas dans les stands habituels. [thème, question, réponses, bonne réponse, anecdote, niveau] */
   var DTOPICS = [["Espace", "🪐"], ["Animaux", "🐾"], ["Corps humain", "🧬"], ["Cinéma", "🎬"], ["Musique", "🎤"], ["Football", "⚽"], ["Mythologie", "🏛️"], ["Inventions", "💡"], ["Économie", "📈"], ["Nature", "🌿"], ["Langue française", "🗣️"], ["Records du monde", "🏆"]];
@@ -2670,7 +2680,7 @@ html, body {
     }
     others = list.filter(function (x) { return x[1] !== e[1] && (!e[4] || x[4] !== e[4]); }).map(function (x) { return x[1]; });
     opts = [{ t: e[1], ok: true }].concat(shuffle(others).slice(0, 3).map(function (v) { return { t: v }; }));
-    return { c: "Gastronomie du monde", d: e[3], q: "Quel est ce plat ?", img: e[0], imgAlt: "Photo d'un plat à identifier", f: e[2] ? "C'était : " + e[1] + ", un plat de cuisine d'ailleurs (" + e[2] + ")." : "C'était : " + e[1] + ".", opts: shuffle(opts) };
+    return { c: "Gastronomie du monde", d: e[3], q: "Quel est ce plat ?", img: e[0], imgAlt: "Photo d'un plat à identifier", f: e[2] ? "C'était : " + e[1] + " (" + e[2] + ")." : "C'était : " + e[1] + ".", opts: shuffle(opts) };
   }
   function isAudioQ(theme, i) {
     if (typeof EXTRA_Q !== "undefined" && (EXTRA_Q[theme] || []).some(function (e) { return e[0] === i; })) return false;
@@ -3332,24 +3342,81 @@ html, body {
     return a;
   }
 
-  /* Tire n éléments de `list` en évitant ceux déjà vus ; recommence quand tout a été vu. */
+  /* ---------- Anti-répétition : historique local des questions déjà vues, par catégorie ----------
+     L'historique est une liste ordonnée (la plus ancienne en premier) gardée dans le navigateur
+     de l'appareil. À la sélection, on prend d'abord les questions jamais vues ; s'il n'y en a
+     pas assez pour remplir la partie, on complète par les vues le plus anciennement.
+     Les modes à série partagée (défi du jour, défis entre amis, course, soirée TV, survie
+     partageable) gardent leur sélection par graine pour rester identiques pour tout le monde :
+     leurs questions sont seulement ajoutées à l'historique quand on y répond. */
+  function seenList(key) {
+    if (!key || fresh) return [];
+    try {
+      var v = JSON.parse(storeGet(key) || "[]");
+      if (!Array.isArray(v)) return [];
+      var out = [], seen = {};
+      v.forEach(function (i) { if (typeof i === "number" && isFinite(i) && !seen[i]) { seen[i] = 1; out.push(i); } });
+      return out;
+    } catch (e) { return []; }
+  }
+  function saveSeen(key, list) {
+    if (!key || fresh) return;
+    storeSet(key, JSON.stringify(list.slice(-3000)));
+  }
+  function markSeen(key, ids) {
+    if (!key || fresh || !ids.length) return;
+    var drop = {};
+    ids.forEach(function (i) { drop[i] = 1; });
+    saveSeen(key, seenList(key).filter(function (i) { return !drop[i]; }).concat(ids));
+  }
+  /* Enregistre une question à laquelle on vient de répondre (tous les modes). */
+  function recordSeenQ(q) {
+    if (!q || q._t == null || q._i == null) return;
+    markSeen(SEEN_KEY[q._t], [q._i]);
+  }
+  function seenCount() {
+    var n = 0;
+    Object.keys(SEEN_KEY).forEach(function (t) { n += seenList(SEEN_KEY[t]).length; });
+    return n;
+  }
+  /* Efface uniquement l'historique des questions vues (profil, badges et scores intacts). */
+  function resetSeen() {
+    var n = seenCount();
+    Object.keys(SEEN_KEY).forEach(function (t) { storeRemove(SEEN_KEY[t]); });
+    try {
+      var ls = window.localStorage, old = [];
+      for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (k && k.indexOf("pq:seen") === 0) old.push(k); }
+      old.forEach(storeRemove);
+    } catch (e) { /* stockage indisponible */ }
+    return n;
+  }
+  /* Explication affichée après la réponse : l'anecdote des données si elle existe,
+     sinon une phrase sobre à partir de la bonne réponse (aucun fait inventé). */
+  function explainQ(q) {
+    var f = q && q.f ? String(q.f).trim() : "";
+    if (f) return f;
+    var good = null;
+    (q && q.opts || []).forEach(function (o) { if (o.ok) good = o; });
+    return good ? "La bonne réponse était : " + (good.l ? good.t + " " + good.l : good.t) + "." : "";
+  }
+
+  /* Tire n éléments de `list` : d'abord les jamais vus, sinon les vus le plus anciennement. */
   function pickIds(key, list, n) {
-    var seen = [];
-    if (!fresh) { try { seen = JSON.parse(storeGet(key) || "[]"); } catch (e) { seen = []; } }
-    if (!Array.isArray(seen)) seen = [];
-    var ids = [];
-    while (ids.length < n) {
-      var pool = list.filter(function (i) { return seen.indexOf(i) === -1 && ids.indexOf(i) === -1; });
-      if (!pool.length) {
-        seen = [];
-        pool = list.filter(function (i) { return ids.indexOf(i) === -1; });
-        if (!pool.length) pool = list.slice();
-      }
-      var take = shuffle(pool).slice(0, n - ids.length);
-      ids = ids.concat(take);
-      seen = seen.concat(take);
+    var seen = seenList(key);
+    var seenSet = {};
+    seen.forEach(function (i) { seenSet[i] = 1; });
+    var unseen = list.filter(function (i) { return !seenSet[i]; });
+    var ids = shuffle(unseen).slice(0, n);
+    if (ids.length < n) {
+      var pos = {};
+      seen.forEach(function (i, k) { pos[i] = k; });
+      var oldest = list.filter(function (i) { return seenSet[i]; })
+        .sort(function (a, b) { return pos[a] - pos[b]; })
+        .slice(0, n - ids.length);
+      ids = ids.concat(shuffle(oldest));
     }
-    if (!fresh) storeSet(key, JSON.stringify(seen));
+    while (ids.length < n && list.length) ids = ids.concat(shuffle(list.slice()).slice(0, n - ids.length));
+    markSeen(key, ids);
     return ids;
   }
 
@@ -3524,16 +3591,21 @@ html, body {
     while (picked.length < n && guard++ < n * 8) {
       var g = groups[order[k++ % order.length]];
       var cand = g.filter(function (i) { return seen.indexOf(i) < 0 && !usedTrack[i] && !usedTitle[BT[i][1]]; });
-      if (!cand.length) {
-        seen = seen.filter(function (i) { return g.indexOf(i) < 0; });
+      var id;
+      if (cand.length) {
+        id = cand[Math.floor(rng() * cand.length)];
+      } else {
+        /* Tout a déjà été entendu dans ce genre : on reprend l'extrait entendu le plus anciennement. */
         cand = g.filter(function (i) { return !usedTrack[i] && !usedTitle[BT[i][1]]; });
+        if (!cand.length) cand = g.filter(function (i) { return !usedTrack[i]; });
+        if (!cand.length) continue;
+        cand.sort(function (a, b) { return seen.indexOf(a) - seen.indexOf(b); });
+        id = cand[0];
       }
-      if (!cand.length) cand = g.filter(function (i) { return !usedTrack[i]; });
-      if (!cand.length) continue;
-      var id = cand[Math.floor(rng() * cand.length)];
-      picked.push(id); usedTrack[id] = 1; usedTitle[BT[id][1]] = 1; seen.push(id);
+      picked.push(id); usedTrack[id] = 1; usedTitle[BT[id][1]] = 1;
+      seen = seen.filter(function (i) { return i !== id; }); seen.push(id);
     }
-    if (!fresh) storeSet(key, JSON.stringify(seen.slice(-500)));
+    if (!fresh) storeSet(key, JSON.stringify(seen.slice(-1000)));
     return picked.map(function (i) { return { t: "blindtest", i: i }; });
   }
   function planTheme(t, n, level) {
@@ -4019,6 +4091,8 @@ html, body {
         bg.appendChild(d);
       });
       $("pcount").textContent = got + " / " + BADGES.length;
+      var nSeen = seenCount();
+      $("pseen").textContent = "🧠 Anti-répétition : " + fmt(nSeen) + " question" + (nSeen > 1 ? "s" : "") + " déjà vue" + (nSeen > 1 ? "s" : "") + " sur cet appareil. Le jeu te propose d'abord celles que tu n'as jamais eues.";
       $("psave").textContent = standalone ? (me ? "☁️ Ton profil est sauvegardé avec ton prénom : tu le retrouves sur tous tes appareils." : "Entre ton prénom en jouant (défi du jour ou défi d'un ami) pour sauvegarder ton profil.") : "Dans l'application Claude, ton profil reste sur cet appareil.";
     }
     function open() {
@@ -4033,6 +4107,13 @@ html, body {
     updateBtn();
     $("prof-btn").addEventListener("click", open);
     $("pback").addEventListener("click", function () { show("home"); });
+    $("presetseen").addEventListener("click", function () {
+      if (!seenCount()) { toast("Aucune question vue pour l'instant sur cet appareil."); return; }
+      if (!window.confirm("Oublier les questions déjà vues sur cet appareil ? Ton profil, tes badges et tes scores ne changent pas.")) return;
+      resetSeen();
+      render();
+      toast("Historique effacé : toutes les questions redeviennent nouvelles !");
+    });
     if (standalone && nick()) sync();
     return { answer: answer, finish: finish, event: event, daily: daily, sync: sync, open: open };
   })();
@@ -5221,6 +5302,7 @@ html, body {
       state.streak = 0;
     }
     state.res[state.i] = correct;
+    recordSeenQ(q);
     if (lim.type === "surv" && !correct) state.surv.over = true;
     Stats.answer(q, correct, SECONDS * 1000 - remaining, state);
 
@@ -5245,7 +5327,7 @@ html, body {
     if (correct) {
       h.textContent = "Bonne réponse ! +" + gain + " pts";
       h.className = "good";
-      text += "100 pts + " + speedBonus + " pts de bonus vitesse" + (streakBonus > 0 ? " + " + streakBonus + " pts de série" : "") + ". Plus tu réponds vite, plus le bonus vitesse est gros ! ";
+      text += "100 pts + " + speedBonus + " pts de bonus vitesse" + (streakBonus > 0 ? " + " + streakBonus + " pts de série" : "") + ". ";
       if (streakBonus > 0) text += "Série de " + state.streak + ". ";
     } else {
       h.textContent = (idx === -1 ? "Temps écoulé" : "Raté") + (lim.type === "surv" ? " : fin de la survie" : "");
@@ -5253,8 +5335,9 @@ html, body {
       var good = q.opts[okIdx];
       text += "Bonne réponse : " + (good.l ? good.t + " " + good.l : good.t) + ". ";
     }
-    text += q.f;
     $("fbtext").textContent = text;
+    var expl = explainQ(q);
+    $("fbexpl").textContent = expl ? "💡 " + expl : "";
     var last = (lim.type === "count" && state.i + 1 >= lim.n) || (lim.type === "surv" && !correct);
     $("next").textContent = last ? "Voir mon score" : "Question suivante";
     $("fb").hidden = false;
@@ -5681,7 +5764,7 @@ html, body {
       $("tv-qtext").textContent = q.q;
       tvTiles(q, $("tv-ans"), true);
       $("tv-av").hidden = false; $("tv-board").hidden = true;
-      $("tv-podium").hidden = true; $("tv-q").hidden = false; $("tv-ringwrap").hidden = false;
+      $("tv-podium").hidden = true; $("tv-q").hidden = false; $("tv-ringwrap").hidden = false; $("tv-expl").hidden = true;
       $("tv-next").textContent = "Passer";
       $("tv").classList.remove("rv");
       tvAvatars(players());
@@ -5755,6 +5838,10 @@ html, body {
         tvs.gains[p.peer] = after - before;
       });
       put({ ph: "reveal", qi: tvs.i, ok: okIdx, S: enc(tvs.scores), G: enc(tvs.gains) });
+      recordSeenQ(q);
+      var tvExpl = explainQ(q);
+      $("tv-expl").textContent = tvExpl ? "💡 " + tvExpl : "";
+      $("tv-expl").hidden = !tvExpl;
       var tiles = $("tv-ans").children;
       for (var k = 0; k < tiles.length; k++) {
         tiles[k].classList.add(k === okIdx ? "good" : "dim");
@@ -5767,7 +5854,7 @@ html, body {
       $("tv-next").textContent = tvs.i + 1 >= tvs.n ? "Voir le podium" : "Question suivante";
       if (anyOk) FX.correct(150, 0, tiles[okIdx], true);
       clearTimeout(tvs.nextTimer);
-      tvs.nextTimer = setTimeout(tvNext, 7500);
+      tvs.nextTimer = setTimeout(tvNext, 10000); /* le temps de lire l'explication */
     }
     function tvNext() {
       if (!tvs) return;
@@ -5857,6 +5944,7 @@ html, body {
       void bar.offsetWidth;
       bar.style.transition = "transform " + DUR + "ms linear"; bar.style.transform = "scaleX(0)";
       $("pad-res").hidden = true;
+      $("pad-expl").hidden = true;
       padSetMsg("À toi de jouer !");
     }
     function padAnswer(k) {
@@ -5880,6 +5968,10 @@ html, body {
     function padReveal(tv) {
       if (pad.revealed === tv.qi) return;
       pad.revealed = tv.qi;
+      recordSeenQ(pad.qs[tv.qi]);
+      var padExpl = explainQ(pad.qs[tv.qi]);
+      $("pad-expl").textContent = padExpl ? "💡 " + padExpl : "";
+      $("pad-expl").hidden = !padExpl;
       $("pad-bar").style.transition = "none"; $("pad-bar").style.transform = "scaleX(0)";
       var me = myPeer();
       var gain = tv.G[me] || 0;
